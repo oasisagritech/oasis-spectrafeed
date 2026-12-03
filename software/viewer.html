@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpectraFeed · Spectrum viewer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112f29;color:#f2f6e9;font:1.05rem/1.5 system-ui}main{max-width:46rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1{font-size:clamp(2rem,6vw,3.6rem);margin:.4em 0}textarea{width:100%;font:1rem/1.6 monospace;padding:.7rem;background:#f6f8ee}button{padding:.6rem 1rem;margin:.4rem .25rem .4rem 0;font:inherit;border-radius:.3rem;border:0;cursor:pointer}th,td{text-align:left;padding:.35rem}table{width:100%}.track{background:#375b50;height:.75rem}.bar{height:100%;background:#cef18a}small{color:#d0ded4}
+</style><main><small>Oasis Agritech / SpectraFeed</small><h1>Spectrum viewer</h1>
+<p>Inspect the fraction of reference light returned by a sample at six wavelengths. Start with the synthetic example or paste three lines from the optical head.</p>
+<label for="scan">Raw counts in wavelength order, 730 to 940 nm</label>
+<textarea id="scan" rows="4" spellcheck="false"></textarea>
+<button id="example">Load synthetic example</button><button id="save">Save raw readings</button>
+<p id="status" role="status"></p><table><thead><tr><th>Wavelength</th><th>Relative return</th><th>0–100%</th></tr></thead><tbody id="rows"></tbody></table>
+<p><small>Each value is (sample − dark) / (white − dark). Weak reference signals need a repeat scan. The display reports optical measurements only.</small></p></main>
+<script>
+const channels = [730,760,810,860,900,940];
+const demo = 'd,20,22,18,20,22,18\nw,3200,4800,8600,12000,4200,1600\ns,1180,2160,4400,6300,1980,680';
+const input = document.querySelector('#scan');
+function parseScan(text) {
+  const data = {};
+  for (const line of text.trim().split(/\r?\n/)) {
+    const [kind,...values] = line.trim().split(',');
+    if (!['d','w','s'].includes(kind) || data[kind] || values.length !== 6 ||
+        values.some(v => !/^\d+$/.test(v.trim()) || Number(v) > 65535))
+      throw Error('Enter one d, one w and one s line, each with six integer counts from 0 to 65535.');
+    data[kind] = values.map(Number);
+  }
+  if (!data.d || !data.w || !data.s) throw Error('All three readings are required.');
+  return channels.map((nm,i) => {
+    const dark = data.d[i], white = data.w[i], sample = data.s[i];
+    if (Math.max(white,sample,dark) >= 65535 || white-dark < 100 || sample < dark)
+      return null;
+    return (sample-dark)/(white-dark);
+  });
+}
+function render() {
+  const rows = document.querySelector('#rows'), status = document.querySelector('#status');
+  rows.replaceChildren();
+  try {
+    const values = parseScan(input.value);
+    values.forEach((value,i) => {
+      const row = rows.insertRow();
+      row.insertCell().textContent = channels[i]+' nm';
+      row.insertCell().textContent = value === null ? 'Repeat scan' : (100*value).toFixed(1)+'%';
+      const track = document.createElement('div'), bar = document.createElement('div');
+      track.className='track'; bar.className='bar'; bar.style.width=Math.min(100,100*(value||0))+'%';
+      track.append(bar); row.insertCell().append(track);
+    });
+    status.textContent = input.value.trim() === demo ? 'Synthetic example' : 'Entered readings';
+    if (values.some(v => v > 1)) status.textContent += ' · Above reference level. Check alignment and reference.';
+    document.querySelector('#save').disabled = false;
+  } catch (e) { status.textContent=e.message; document.querySelector('#save').disabled=true; }
+}
+document.querySelector('#example').onclick=()=>{input.value=demo;render()};
+document.querySelector('#save').onclick=()=>{
+  const link=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([input.value.trim()+'\n'],{type:'text/plain'}));
+  link.href=url;link.download=(input.value.trim()===demo?'synthetic-example':'spectrafeed-scan')+'.txt';
+  link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+input.oninput=render;input.value=demo;render();
+</script></html>
