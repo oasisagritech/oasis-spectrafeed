@@ -4,7 +4,7 @@ Jetson,H2,Jetson Orin Nano Super developer kit,Add compatible storage and verify
 Shared,S1,SparkFun AS7265x Triad,SEN-15050 with onboard illumination,1,,,https://shoppurilite.ca/products/pl4-sen-15050
 Shared,C1,Raspberry Pi Pico,RP2040 with headers,1,,,PiShop Canada
 Shared,C2,USB data cable,USB host to micro B,1,,,PiShop Canada
-Shared,C3,Qwiic pigtail,4 wires to labelled 3.3 V bus,1,,,SparkFun or Canadian distributor
+Shared,C3,Qwiic pigtail,4 wires to labelled 3.3 V bus,1,,,SparkFun or a local distributor
 Shared,M1,Cup and transport cap,Dark opaque filament,1,,,Kit STL files
 Shared,M2,Blackout hood and spacers,Rigid mount with fixed working distance,1,,,University workshop
 Shared,R1,Diffuse white reference,Stable tile specified across 730 to 940 nm,1,,,Borrow from optics lab or obtain quote

@@ -16,17 +16,17 @@ Download and extract the kit. Open `software/viewer.html` in a browser. It start
 4. In Arduino IDE select Raspberry Pi Pico using the Earle Philhower Arduino-Pico core. Install the SparkFun AS7265X library and upload `hardware/head/head.ino`. The firmware uses fixed gain, integration time and LED current. Record any setting change as a new configuration. [Sensor and hookup documentation](https://www.sparkfun.com/sparkfun-triad-spectroscopy-sensor-as7265x-qwiic.html) · [Vendor raw-count example](https://github.com/sparkfun/SparkFun_AS7265x_Arduino_Library/blob/main/examples/Example4_ReadRawValues/Example4_ReadRawValues.ino)
 5. Connect the Pico by USB data cable to either host. Use the OTG adapter on the Pi Zero 2 W data port, or a USB host port on the Jetson Orin Nano Super. Run a serial terminal at 115200 baud. With the hood closed, send **d** for LEDs off, **w** with the white standard in place, then **s** with hay at the same height. Copy the three returned lines into the viewer. Confirm that opening the hood changes a dark reading and that closing it restores the baseline. Before collecting hay data, swap hosts and compare readings on the same stationary standard.
 
-## Buying in Canada
+## Buying the parts
 
 Start with the university's existing bench and request an EGP assay quote. For the first purchased host, use the Pi. Both hosts use the same sensor and USB protocol. The Jetson option leaves room for later imaging experiments if spectra alone prove insufficient.
 
-| Component | Canadian listing in CAD | Procurement decision |
+| Component | Listing price (USD) | Procurement decision |
 |---|---:|---|
-| Raspberry Pi Zero 2 W starter kit including storage, PSU and OTG | 99.95 | One host for the first bench. [PiShop](https://www.pishop.ca/product/raspberry-pi-zero-2-w-starter-kit/) |
-| SparkFun AS7265x Triad SEN-15050 | 140.99 | Canadian listing showed sold out. Seek a quote by part number. [PuriLite](https://shoppurilite.ca/products/pl4-sen-15050) |
-| NVIDIA Jetson Orin Nano Super developer kit | 899.99 | Alternative host. Listing showed sold out. [Canada Computers](https://www.canadacomputers.com/en/barebones-mini-pcs/267615/nvidia-jetson-orin-nano-super-developer-kit-945-13766-0000-000.html) |
+| Raspberry Pi Zero 2 W starter kit including storage, PSU and OTG | ≈ $72 | One host for the first bench. [PiShop](https://www.pishop.ca/product/raspberry-pi-zero-2-w-starter-kit/) |
+| SparkFun AS7265x Triad SEN-15050 | ≈ $102 | Listing showed sold out. Seek a quote by part number. [PuriLite](https://shoppurilite.ca/products/pl4-sen-15050) |
+| NVIDIA Jetson Orin Nano Super developer kit | ≈ $648 | Alternative host. Listing showed sold out. [Canada Computers](https://www.canadacomputers.com/en/barebones-mini-pcs/267615/nvidia-jetson-orin-nano-super-developer-kit-945-13766-0000-000.html) |
 
-Pi kit plus sensor totals CAD 240.94 before the Pico, cable, fixture, reference, shipping, tax and assays. The equivalent Jetson and sensor subtotal is CAD 1,040.98. Allow CAD 100–250 as a provisional reserve for common bench accessories if the university can lend a diffuse reference and balance. A purchased optical standard needs its own quote. Confirm stock, Egypt-compatible power supplies and transport costs before ordering. See `BOM.csv` for quantities. Consider a borrowed longer-wave spectrometer only after repeatability and blind-lot results identify a reason to change the optics.
+Pi kit plus sensor totals about $173 before the Pico, cable, fixture, reference, shipping, tax and assays. The equivalent Jetson and sensor subtotal is about $750. Allow about $72–180 as a provisional reserve for common bench accessories if the university can lend a diffuse reference and balance. A purchased optical standard needs its own quote. Confirm stock, Egypt-compatible power supplies and transport costs before ordering. See `BOM.csv` for quantities. Consider a borrowed longer-wave spectrometer only after repeatability and blind-lot results identify a reason to change the optics.
 
 ## Egyptian testing options
 
