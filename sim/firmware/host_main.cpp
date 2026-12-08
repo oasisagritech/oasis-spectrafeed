@@ -82,7 +82,11 @@ double gain_factor() {
 }
 
 void sensor_measure(unsigned long) {
-  std::normal_distribution<double> noise(0.0, sc.noise_counts);
+  // Box-Muller on mt19937 so Windows and Linux draw the same numbers (std::normal_distribution does not).
+  auto noise = [](std::mt19937 &g) {
+    double u1 = (g() + 1.0) / 4294967297.0, u2 = (g() + 1.0) / 4294967297.0;
+    return sc.noise_counts * std::sqrt(-2.0 * std::log(u1)) * std::cos(6.283185307179586 * u2);
+  };
   double scale = sc.brightness * 21000.0 * gain_factor() * (cycles / 49.0);
   for (int ch = 0; ch < 6; ++ch) {
     double target = current_command == 'w' ? sc.white_reflectance

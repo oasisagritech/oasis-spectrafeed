@@ -65,12 +65,13 @@ def test_lines_match_the_viewer_format(exe):
 
 
 def test_viewer_recovers_the_sample_reflectance(exe, parse_js):
-    _, result = scan(exe, parse_js)
-    values = result["ok"]
-    # Channels with enough light come back within 2% of sample / white reference.
-    for got, want, nm in zip(values, SAMPLE, [730, 760, 810, 860, 900, 940]):
+    text, result = scan(exe, parse_js)
+    d, w = ([int(v) for v in line.split(",")[1:]] for line in text.splitlines()[:2])
+    # Each channel comes back as sample / white reference, within 1% plus four read-noise SDs
+    # (2 counts each) relative to that channel's white signal: weak channels are noisier.
+    for got, want, dark, white, nm in zip(result["ok"], SAMPLE, d, w, [730, 760, 810, 860, 900, 940]):
         if got is not None:
-            assert got == pytest.approx(want / 0.98, rel=0.02), nm
+            assert got == pytest.approx(want / 0.98, rel=0.01 + 4 * 2 / (white - dark)), nm
 
 
 def test_dark_reading_has_the_leds_off(exe):
