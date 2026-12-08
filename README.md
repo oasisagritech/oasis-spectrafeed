@@ -55,3 +55,9 @@ The plan assumes a lab conversation can take place. Before sending material, obt
 ## What it cannot tell you
 
 The viewer estimates relative light return. The six-band head ends at 940 nm and its useful range depends on illumination and signal strength. Physical testing will determine whether it contains enough information to estimate moisture. Protein, NDF and ADF each require separate reference results, suitable optics and independent validation. Keep the project at the research stage until measured performance supports a farm decision.
+
+## License
+
+- Software: MIT, see [LICENSE](LICENSE).
+- Hardware design (the CAD in [hardware/](hardware/) and the parts list, [BOM.csv](BOM.csv)): CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P-2.0), see [LICENSE-HARDWARE.txt](LICENSE-HARDWARE.txt).
+- Documentation (this README and the other written guides, protocols and data sheets): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
