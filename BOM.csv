@@ -1,6 +1,5 @@
 variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
 Pi,H1,Pi Zero 2 W starter kit,Storage PSU and USB OTG,1,,,https://www.pishop.ca/product/raspberry-pi-zero-2-w-starter-kit/
-Jetson,H2,Jetson Orin Nano Super developer kit,Add compatible storage and verify PSU,1,,,https://www.canadacomputers.com/en/barebones-mini-pcs/267615/nvidia-jetson-orin-nano-super-developer-kit-945-13766-0000-000.html
 Shared,S1,SparkFun AS7265x Triad,SEN-15050 with onboard illumination,1,,,https://shoppurilite.ca/products/pl4-sen-15050
 Shared,C1,Raspberry Pi Pico,RP2040 with headers,1,,,PiShop Canada
 Shared,C2,USB data cable,USB host to micro B,1,,,PiShop Canada
