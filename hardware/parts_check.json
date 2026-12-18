@@ -1,0 +1,14 @@
+{
+  "scad": "cup.scad",
+  "parts": [
+    {"name": "cup", "define": {"part": "cup"}, "stl": "stl/cup.stl", "print_axis": "z",
+     "holes": [[[0, 0, 10], "z", 40], [[0, 0, 3], "z", 40], [[0, 0, 20], "z", 40]],
+     "open": [[0, 0, 10], [19.5, 0, 3]],
+     "solid": [[0, 0, 1.2], [21.2, 0, 10], [-21.2, 0, 3], [0, 21.2, 19.5], [19, 0, 1.2]],
+     "min_saving": 0, "why": "2.4 mm walls and floor; the 40 mm bore and 18 mm depth set the sample, so only the rim, bed edge and floor fillet change"},
+    {"name": "cover", "define": {"part": "cover"}, "stl": "stl/cover.stl", "print_axis": "z",
+     "holes": [[[0, 0, 5], "z", 45.6], [[0, 0, 8], "z", 45.6]],
+     "solid": [[0, 0, 1.2], [24, 0, 5], [0, -24, 7.8]],
+     "min_saving": 0, "why": "2.4 mm transport cap whose bore fits over the cup; only the rim and bed edge change"}
+  ]
+}
