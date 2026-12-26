@@ -1,3 +1,5 @@
 .pytest_cache/
 __pycache__/
 sim/build/
+sim/board/build/
+sim/board/node_modules/

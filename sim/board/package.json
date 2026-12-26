@@ -1,0 +1,11 @@
+{
+  "name": "spectrafeed-virtual-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "rp2040js": "1.4.4"
+  }
+}

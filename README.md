@@ -22,10 +22,11 @@ Start with the university's existing bench and request an EGP assay quote. For t
 
 | Component | Listing price (USD) | Procurement decision |
 |---|---:|---|
-| Raspberry Pi Zero 2 W starter kit including storage, PSU and OTG | ≈ $72 | Host for the first bench. [PiShop](https://www.pishop.ca/product/raspberry-pi-zero-2-w-starter-kit/) |
-| SparkFun AS7265x Triad SEN-15050 | ≈ $102 | Listing showed sold out. Seek a quote by part number. [PuriLite](https://shoppurilite.ca/products/pl4-sen-15050) |
+| Raspberry Pi Zero 2 W starter kit including storage, PSU and OTG | get a quote | Host for the first bench. [PiShop](https://www.pishop.ca/product/raspberry-pi-zero-2-w-starter-kit/) lists it in Canadian dollars |
+| SparkFun AS7265x Triad SEN-15050 | $69.95 | Optical sensor. [SparkFun](https://www.sparkfun.com/products/15050) |
+| USB data cable, micro B | $2.95 | Connects the Pico to the host. [Adafruit](https://www.adafruit.com/product/592) |
 
-Pi kit plus sensor totals about $173 before the Pico, cable, fixture, reference, shipping, tax and assays. Allow about $72–180 as a provisional reserve for common bench accessories if the university can lend a diffuse reference and balance. A purchased optical standard needs its own quote. Confirm stock, Egypt-compatible power supplies and transport costs before ordering. See `BOM.csv` for quantities. Consider a borrowed longer-wave spectrometer only after repeatability and blind-lot results identify a reason to change the optics.
+The sensor and cable total $72.90 before the Pi kit, Pico, fixture, reference, shipping, tax and assays. Allow about $72–180 as a provisional reserve for common bench accessories if the university can lend a diffuse reference and balance. A purchased optical standard needs its own quote. Confirm stock, Egypt-compatible power supplies and transport costs before ordering. See `BOM.csv` for quantities. Consider a borrowed longer-wave spectrometer only after repeatability and blind-lot results identify a reason to change the optics.
 
 ## Egyptian testing options
 
@@ -54,6 +55,16 @@ The plan assumes a lab conversation can take place. Before sending material, obt
 ## What it cannot tell you
 
 The viewer estimates relative light return. The six-band head ends at 940 nm and its useful range depends on illumination and signal strength. Physical testing will determine whether it contains enough information to estimate moisture. Protein, NDF and ADF each require separate reference results, suitable optics and independent validation. Keep the project at the research stage until measured performance supports a farm decision.
+
+## Virtual board
+
+`sim/board` runs the compiled head program, with the real SparkFun library, on a virtual Pico wired to a model of the AS7265x. Dark, tile and hay scans match the light on the sensor, and the lamps go off after each scan.
+
+## Cite
+
+Haddad H. (2026). SpectraFeed v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847323
+
+This DOI always resolves to the latest archived version.
 
 ## License
 
