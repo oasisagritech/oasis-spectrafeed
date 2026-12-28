@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "SpectraFeed"
+repo = "https://github.com/oasisagritech/oasis-spectrafeed"
+version = "0.1.0"
+release = "https://doi.org/10.5281/zenodo.24847323"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "Scan a cup of Egyptian berseem hay and compare its optical spectrum with laboratory moisture results from the same lot. Research design at technology readiness level 2: not yet field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+publication = "https://doi.org/10.5281/zenodo.24847323"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+bom = "BOM.csv"
+manufacturing-instructions = "hardware/README.md"
+source = ["hardware/cup.scad"]
+
+[[image]]
+location = "hardware/preview.png"
+depicts = "Preview of the SpectraFeed design"
+
+[[part]]
+name = "cover"
+tsdc = "3DP"
+source = "hardware/cup.scad"
+export = ["hardware/cover.stl"]
+[part.outer-dimensions]
+width = 50.4
+depth = 50.4
+height = 8.4
+
+[[part]]
+name = "cup"
+tsdc = "3DP"
+source = "hardware/cup.scad"
+export = ["hardware/cup.stl"]
+[part.outer-dimensions]
+width = 44.8
+depth = 44.8
+height = 20.4
+
+[[part]]
+name = "cover"
+tsdc = "3DP"
+source = "hardware/cup.scad"
+export = ["hardware/stl/cover.stl"]
+[part.outer-dimensions]
+width = 50.4
+depth = 50.4
+height = 8.4
+
+[[part]]
+name = "cup"
+tsdc = "3DP"
+source = "hardware/cup.scad"
+export = ["hardware/stl/cup.stl"]
+[part.outer-dimensions]
+width = 44.8
+depth = 44.8
+height = 20.4
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24847323"
+installation-guide = "README.md"
