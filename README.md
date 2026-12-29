@@ -1,5 +1,7 @@
 # SpectraFeed
 
+**Prototype (TRL 2)** · bench trials pending. This is the stage shown on [oasisagritech.org](https://oasisagritech.org/products/spectrafeed/).
+
 Can a scan of chopped Egyptian berseem hay help a grower decide which lots deserve a laboratory moisture check first? This Oasis Agritech prototype records reflected light at six wavelengths. The first study pairs those readings with moisture reported as a percentage of the original sample mass. Calibration, hardware trials and selection of a university partner are pending.
 
 [Project page](https://oasisagritech.org/products/spectrafeed/) · [Try the spectrum viewer](https://oasisagritech.org/products/spectrafeed/kit/software/viewer.html)
@@ -62,7 +64,7 @@ The viewer estimates relative light return. The six-band head ends at 940 nm and
 
 ## Cite
 
-Haddad H. (2026). SpectraFeed v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847323
+Haddad H. (2026). SpectraFeed v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847323
 
 This DOI always resolves to the latest archived version.
 
